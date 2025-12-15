@@ -142,7 +142,7 @@ jobs:
           composer config cache-files-dir
         } >> $GITHUB_OUTPUT
     - name: Composer Cache
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@v5
       with:
         path: ${{ steps.composer-cache.outputs.dir }}
         key: ${{ runner.os }}-composer-${{ matrix.configurations.php }}-${{ hashFiles('**/composer.lock') }}
@@ -164,7 +164,7 @@ jobs:
       # Use explicit restore and save actions to control
       # precisely when in the workflow the cache is
       # restored and saved.
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@v5
       with:
         path: ${{ steps.npm-cache-dir.outputs.dir }}
         key: ${{ runner.os }}-node-${{ matrix.configurations.node_version }}-${{ hashFiles('**/package-lock.json') }}
@@ -182,13 +182,13 @@ jobs:
         ccda_build
     - name: Save node cache
       if: ${{ matrix.configurations.save_node_cache == 'true' }}
-      uses: actions/cache/save@v4
+      uses: actions/cache/save@v5
       with:
         path: ${{ steps.npm-cache-dir.outputs.dir }}
         key: ${{ runner.os }}-node-${{ matrix.configurations.node_version }}-${{ hashFiles('**/package-lock.json') }}
     - name: Save composer cache
       if: ${{ matrix.configurations.save_composer_cache == 'true' }}
-      uses: actions/cache/save@v4
+      uses: actions/cache/save@v5
       with:
         path: ${{ steps.composer-cache.outputs.dir }}
         key: ${{ runner.os }}-composer-${{ matrix.configurations.php }}-${{ hashFiles('**/composer.lock') }}
